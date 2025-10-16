@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ángel Adrián Chan Puc — CV</title>
+  <meta name="description" content="Currículum Vitae de Ángel Adrián Chan Puc — Ingeniería de Software. Perfil, experiencia, educación, habilidades y proyectos.">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent1:#3dd5ff;
+      --accent2:#6b7cff;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --maxw:1000px;
+      --gap:20px;
+      color-scheme: dark;
+      font-family: Inter, "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      background: linear-gradient(180deg, rgba(6,10,16,1) 0%, rgba(12,18,30,1) 60%);
+      background-color:var(--bg);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      color: #e6eef8;
+    }
+
+    .container{
+      max-width:var(--maxw);
+      margin:32px auto;
+      padding:24px;
+    }
+
+    .card{
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:var(--gap);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+      backdrop-filter: blur(6px) saturate(1.1);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    @media (max-width:880px){
+      .card{ grid-template-columns: 1fr; padding:18px; }
+    }
+
+    .profile {
+      background: linear-gradient(180deg,var(--glass), transparent);
+      padding:18px;
+      border-radius:12px;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      align-items:center;
+      text-align:center;
+    }
+
+    .avatar{
+      width:120px;
+      height:120px;
+      border-radius:999px;
+      display:grid;
+      place-items:center;
+      font-weight:700;
+      font-size:28px;
+      background: linear-gradient(135deg,var(--accent1),var(--accent2));
+      color: #04202a;
+      box-shadow: 0 6px 18px rgba(51,85,150,0.12);
+    }
+
+    h1 { margin:0; font-size:20px; line-height:1.1; }
+    h2 { margin:0; font-size:14px; color:var(--muted); font-weight:600;}
+    .contact { width:100%; text-align:left; margin-top:6px; font-size:14px; color:var(--muted); }
+    .contact a { color:inherit; text-decoration:none; display:block; margin:6px 0; word-break:break-all; }
+
+    .btn-row{ display:flex; gap:10px; width:100%; justify-content:center; margin-top:6px; }
+    .btn{
+      border:0;
+      padding:10px 14px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+      background: rgba(255,255,255,0.04);
+      color:inherit;
+      transition:transform .12s ease, background .12s ease;
+    }
+    .btn:active{ transform:translateY(1px); }
+    .btn.primary{
+      background: linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:#02121a;
+      box-shadow: 0 6px 20px rgba(107,124,255,0.14);
+    }
+
+    .content{
+      padding:8px 2px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .section{
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    .section h3{
+      margin:0 0 8px 0;
+      font-size:15px;
+      letter-spacing:0.2px;
+    }
+
+    .muted { color: var(--muted); font-size:14px; line-height:1.5; }
+
+    .job{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      padding:8px 0;
+      border-bottom:1px dashed rgba(255,255,255,0.03);
+    }
+    .job:last-child{ border-bottom:0; }
+    .job .title{ font-weight:700; font-size:14px;}
+    .job .meta{ font-size:13px; color:var(--muted); }
+    .tech{ font-size:13px; color:var(--muted); margin-top:6px; }
+
+    .skills{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .skill{
+      background: rgba(0,0,0,0.12);
+      padding:8px 10px;
+      border-radius:10px;
+      font-weight:600;
+      font-size:13px;
+      color:inherit;
+    }
+
+    .progress{
+      height:8px;
+      background: rgba(255,255,255,0.04);
+      border-radius:999px;
+      overflow:hidden;
+      margin-top:8px;
+    }
+    .progress > i{
+      display:block;
+      height:100%;
+      background: linear-gradient(90deg,var(--accent1),var(--accent2));
+      width:50%;
+    }
+
+    .projects{
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+      gap:10px;
+    }
+    .project{
+      padding:10px;
+      border-radius:10px;
+      background: rgba(255,255,255,0.02);
+      font-size:13px;
+    }
+
+    .footer-note{ font-size:12px; color:var(--muted); text-align:center; margin-top:8px; }
+
+    @media print{
+      body, .card{ box-shadow:none; background:white; color:black; }
+      .btn-row, .btn { display:none; }
+      .container{ padding:0; max-width:100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card" role="main" aria-label="Currículum de Ángel Adrián Chan Puc">
+      <aside class="profile" aria-labelledby="nameHeading">
+        <div class="avatar" aria-hidden="true">AC</div>
+        <div>
+          <h1 id="nameHeading">Ángel Adrián Chan Puc</h1>
+          <h2>Estudiante en Ingeniería de Software</h2>
+        </div>
+
+        <div class="contact" aria-label="Información de contacto">
+          <div><strong>Ubicación:</strong> Mérida, Yucatán</div>
+          <div><strong>Tel:</strong> <a href="tel:+529991892735">999 189 2735</a></div>
+          <div><strong>Email:</strong> <a href="mailto:angeladrianchanpuc@gmail.com">angeladrianchanpuc@gmail.com</a></div>
+          <div><strong>Portfolio:</strong> <a href="https://goo.su/UwECIQ" target="_blank" rel="noopener">goo.su/UwECIQ</a></div>
+        </div>
+
+        <div class="btn-row" role="toolbar" aria-label="Acciones">
+          <button class="btn primary" id="printBtn" title="Imprimir o guardar como PDF">Guardar / Imprimir</button>
+        </div>
+
+        <div class="section" style="width:100%; text-align:left;">
+          <h3>Perfil</h3>
+          <p class="muted" style="margin:0;">
+            Estudiante de los últimos semestres de Ingeniería de Software en la Universidad Autónoma de Yucatán, con experiencia en el desarrollo de aplicaciones web y de escritorio mediante proyectos reales en los sectores público y privado. Con conocimientos en Java, bases de datos MySQL, desarrollo backend con Spring Boot y habilidades en atención al cliente. Destacado por el pensamiento lógico, la proactividad y la capacidad para adaptarse a nuevas tecnologías y trabajar en equipo en entornos colaborativos.
+          </p>
+        </div>
+      </aside>
+
+      <section class="content">
+
+ <div class="section" aria-labelledby="eduTitle">
+          <h3 id="eduTitle">Educación y certificaciones</h3>
+          <div class="muted" style="margin-bottom:8px;">
+            Licenciatura en Ingeniería de Software — Universidad Autónoma de Yucatán (últimos semestres)
+          </div>
+          <div style="margin-top:6px;">
+            <strong>Certificaciones</strong>
+            <div class="muted" style="margin-top:6px;">Certificado En Appian Associate Developer — Appian (2025)</div>
+          </div>
+          <h3 id="langTitle">Idiomas</h3>
+          <div class="muted">Inglés — Nivel B1 (reconocido por la Universidad Autónoma de Yucatán)</div>
+
+
+        </div>
+
+        
+
+        <div class="section" aria-labelledby="expTitle">
+          <h3 id="expTitle">Experiencia</h3>
+
+          <div class="job">
+            <div class="title">Practicante de Ingeniería de Software — CONAFE Yucatán</div>
+            <div class="meta">2025 — Desarrollo de plataforma web para gestión de inventario de bienes instrumentales</div>
+            <div class="tech">Tecnologías: Java · HTML · CSS · Spring Boot · MySQL · Visual Studio Code · NetBeans · MySQL Workbench</div>
+          </div>
+
+          <div class="job">
+            <div class="title">Desarrollador freelance — Proyecto Punto de Venta (Abarrotes Santa Fe)</div>
+            <div class="meta">2023 — Implementación de sistema de punto de venta para registro de productos, control de inventario y reportes</div>
+            <div class="tech">Tecnologías: Java · MySQL · Visual Studio Code · NetBeans</div>
+          </div>
+
+          <div class="job">
+            <div class="title">Desarrollador de software — Aplicación de escritorio (Mueblería Promohogar)</div>
+            <div class="meta">2024 — Diseño de aplicación para gestión de pagos, tickets y control interno con integración de impresoras</div>
+            <div class="tech">Tecnologías: Java · MySQL · Excel · Integración de periféricos</div>
+          </div>
+
+          <div class="job">
+            <div class="title">Asistente administrativo — Mueblería Promohogar (vacacional)</div>
+            <div class="meta">2024 — Atención al cliente y manejo de cobros</div>
+            <div class="tech">Habilidades interpersonales y responsabilidad en manejo de efectivo</div>
+          </div>
+        </div>
+
+        <div class="section" aria-labelledby="skillsTitle">
+          <h3 id="skillsTitle">Aptitudes y habilidades</h3>
+
+          <div class="muted">
+            • Trabajo en equipo · Curioso · Responsable · Proactivo · Pensamiento lógico · Compromiso con los objetivos · Adaptabilidad para aprender nuevas tecnologías · Organización del tiempo · Capacidad de análisis · Resolución de problemas
+          </div>
+
+         
+          <div style="margin-top:12px;">
+            <strong>Herramientas</strong>
+            <div class="skills" style="margin-top:8px;">
+              <div class="skill">Visual Studio Code</div>
+              <div class="skill">NetBeans</div>
+              <div class="skill">MySQL Workbench</div>
+              <div class="skill">Excel (básico)</div>
+            </div>
+          </div>
+
+        </div>
+
+       
+
+        
+
+        <div class="footer-note">
+          Información basada en el currículum proporcionado.
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('printBtn').addEventListener('click', () => {
+      window.print();
+    });
+  </script>
+</body>
+</html>
